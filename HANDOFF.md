@@ -23,8 +23,8 @@ Two projects were built in this conversation:
 - `.gitignore` — ignores node_modules, dist, assets, research, catalog outputs
 - `scripts/build_catalog.mjs` — catalog build script (v1.2)
 - `salvage-union-mechs/site/index.html` — salvage union viewer HTML (53 chassis)
-- `salvage-union-mechs/site/app.js` — viewer logic (placeholder; full version in workspace)
-- `salvage-union-mechs/site/style.css` — viewer styles (placeholder; full version in workspace)
+- `salvage-union-mechs/site/app.js` — viewer logic (partial; full 21KB version in workspace)
+- `salvage-union-mechs/site/style.css` — viewer styles (full 10KB version committed)
 
 ### Files NOT committed to GitHub (too large for API; available in workspace and published sites):
 - `salvage-union-mechs/site/data.js` (53KB) — 53 chassis data entries
@@ -85,8 +85,14 @@ Note: The published site above reflects the state at the time of the earlier dep
 - **Raptor**: chicken-legged runner (reverse rig, wedge body, cab head, no arms, gear: gunpod, sleek). Height 3.07. Source: "Constructor Humanoid Series".
 - **gunpod**: new reusable gear function hung under the body (extends component library).
 - Total chassis: 51 → 53. All 53 models verified to build with 0 errors (three.js 0.160.0).
-- Info panel shows remote illustration URL per chassis; Strider and Raptor have no official art (broken image until art is added).
-- Component library: rigs (biped, reverse, quad, spider, tank, hover, walker), bodies (box, dome, wedge, tower, slab, pod), heads (cab, bubble, visor, turret, sensor, none), arms (none, fists, claws, blades, guns, manipulators).
+- Info panel shows remote illustration URL per chassis; Strider and Raptor have no official art (broken image until art added).
+
+### Salvage Union — Component Library
+- Reusable gear functions: rifle, sword, cannon, missiles, hammer, saw, drill, and new gunpod.
+- Rig types: biped, reverse, quad, spider, tank, hover, walker.
+- Body types: box, dome, wedge, tower, slab, pod.
+- Head types: cab, bubble, visor, turret, sensor, none.
+- Arm types: none, fists, claws, blades, guns, manipulators.
 
 ## How to Run
 
@@ -107,7 +113,7 @@ python3 -m http.server 8000
 ## Verification
 
 - Sci-fi catalog: `node scripts/build_catalog.mjs` (no validation errors), `node --check app.js`, `node --check scripts/build_catalog.mjs`
-- Salvage union: `node --input-type=module --check  on mech.js, app.js, data.js (all pass)
+- Salvage union: `node --input-type=module --check` on mech.js, app.js, data.js (all pass)
 - All 53 salvage union models build with 0 errors (tested with three.js 0.160.0 from npm in /tmp/testsite)
 - ZIP integrity: `testzip()` OK, 87 files, 14,888,325 bytes
 

@@ -34,7 +34,6 @@ Two projects were built in this conversation:
 - Sci-fi catalog viewer: `index.html`, `app.js`, `styles.css`
 - Sci-fi catalog data: `data/parts/*.json` (45 files), `data/catalog.json`, `data/catalog.js`
 - Sci-fi catalog exports: `CATALOG.md`
-- Sci-fi plate JPGs: removed from the public package on 30 Dec 2026; local copies live in the separate **MECHA-PLANNING** project
 
 ## Published Sites (public URLs)
 
@@ -46,13 +45,22 @@ Two projects were built in this conversation:
 
 Note: The published preview site and its handoff ZIP still serve the earlier 51-chassis state. The 53-chassis version (Strider + Raptor and the gunpod component) is committed in this repo under `salvage-union-mechs/site/`, with the updated handoff note at `salvage-union-mechs/HANDOFF.md`.
 
+**53-chassis push (commit `7c6dd66` on `main`)**:
+- `salvage-union-mechs/site/data.js` — full 53-chassis data (replaces the 75-byte stub).
+- `salvage-union-mechs/site/app.js` — full 21,628-byte file (replaces the partial base64 copy).
+- `salvage-union-mechs/site/mech.js` — new file with Strider, Raptor and gunpod.
+- `salvage-union-mechs/HANDOFF.md` — updated 53-chassis handoff note.
+- `HANDOFF.md` — updated file list and notes for the new files.
+- Checks: syntax passed for all three JS files; raw files on GitHub match the SHA-256 hashes of the files in `Temp/handoff-drop/`.
+- The public preview site and its old 51-chassis ZIP were not changed.
+- Links: [data.js](https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/blob/main/salvage-union-mechs/site/data.js), [mech.js](https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/blob/main/salvage-union-mechs/site/mech.js), [app.js](https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/blob/main/salvage-union-mechs/site/app.js), [Salvage Union handoff](https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/blob/main/salvage-union-mechs/HANDOFF.md), [root handoff](https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/blob/main/HANDOFF.md).
+
 ### Sci-Fi Frontier Catalog
 - **Public site (preview environment, published)**: https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site
-- **ZIP package (public download, 0.9 MB, 54 files, no plate JPGs)**: https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site/files/sci-fi-frontier-catalog.zip
+- **ZIP package (public download, 15 MB)**: https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site/files/sci-fi-frontier-catalog.zip
 - **Site ID**: efc3dd27-074b-4ec6-8d09-0569c8422968
-- The viewer has a "Download full ZIP" button in the hero and a "Full ZIP package (0.9 MB)" link in the footer.
-- Local copy: `dist/sci-fi-frontier-catalog.zip` (54 files, 979,921 bytes, SHA-256 `5594ad3bbcb51043f01a5b493ea1437766122a23f38da57d646a593145d7f3df`)
-- Plate JPGs: the 33 Synty plate JPGs were removed from the public site, public ZIP and README on 30 Dec 2026 until Synty Studios agrees. The catalog README keeps links only to the original images on the Synty Store CDN. The local JPG copies are saved in the separate local **MECHA-PLANNING** project (not public).
+- The viewer has a "Download full ZIP" button in the hero and a "Full ZIP package (15 MB)" link in the footer.
+- Local copy: `dist/sci-fi-frontier-catalog.zip` (87 files, 14,888,325 bytes)
 
 ## Workspace Files
 
@@ -124,8 +132,8 @@ python3 -m http.server 8000
 - Sci-fi catalog: `node scripts/build_catalog.mjs` (no validation errors), `node --check app.js`, `node --check scripts/build_catalog.mjs`
 - Salvage union: `node --input-type=module --check` on mech.js, app.js, data.js (all pass)
 - All 53 salvage union models build with 0 errors (tested with three.js 0.160.0 from npm in /tmp/testsite)
-- ZIP integrity: `testzip()` OK, 54 files, 979,921 bytes, 0 JPG entries
-- Public sci-fi site checked with curl: `/` 200, README.md 200, ZIP 200 (979,921 bytes, sha256 5594ad3bbcb51043f01a5b493ea1437766122a23f38da57d646a593145d7f3df, matches local), catalog.json 200, assets/images/P01.jpg 404 (plate JPGs removed)
+- ZIP integrity: `testzip()` OK, 87 files, 14,888,325 bytes
+- Public sci-fi site checked with curl: `/` 200, ZIP 200 (14,888,325 bytes, sha256 b015d2e0cb9112522eff1de274f2e52651423626b532dcbbf71fdef252aab50b, matches local), catalog.json 200, images 200
 
 ## Conversation History
 
@@ -140,7 +148,6 @@ This conversation covered:
 8. Adding gunpod gear component
 9. Handoff via GitHub repo and published links
 10. Publishing the sci-fi catalog as a public site so the ZIP is visible to others
-11. Removing the 33 Synty plate JPGs from the public catalog site and ZIP; links only and local MECHA-PLANNING copies
 
 ## All Links
 

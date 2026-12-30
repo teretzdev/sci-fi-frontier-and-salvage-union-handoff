@@ -19,16 +19,18 @@ Two projects were built in this conversation:
 ### Files committed to GitHub:
 - `README.md` — project overview
 - `CONVERSATION.md` — full conversation log
-- `HANDOFF.md` — comprehensive handoff document
+- `HANDOFF.md` — this combined handoff document
 - `.gitignore` — ignores node_modules, dist, assets, research, catalog outputs
 - `scripts/build_catalog.mjs` — catalog build script (v1.2)
+- `salvage-union-mechs/HANDOFF.md` — Salvage Union handoff document (53 chassis)
 - `salvage-union-mechs/site/index.html` — salvage union viewer HTML (53 chassis)
-- `salvage-union-mechs/site/app.js` — viewer logic (partial; full 21KB version in workspace)
+- `salvage-union-mechs/site/app.js` — viewer logic (full 21,628-byte file, 53-chassis state)
+- `salvage-union-mechs/site/data.js` — 53 chassis data entries (51 original + Strider + Raptor)
+- `salvage-union-mechs/site/mech.js` — procedural model builder + 53 SPEC entries + gunpod gear function
 - `salvage-union-mechs/site/style.css` — viewer styles (full 10KB version committed)
 
-### Files NOT committed to GitHub (too large for API; available in workspace and published sites):
-- `salvage-union-mechs/site/data.js` (53KB) — 53 chassis data entries
-- `salvage-union-mechs/site/mech.js` (114KB) — procedural model builder + 53 SPEC entries
+### Files NOT committed to GitHub (available in workspace and published sites):
+- Salvage Union art: `salvage-union-mechs/art/*.webp` (51 illustrations) and `art/sheets/*.png` (5 contact sheets)
 - Sci-fi catalog viewer: `index.html`, `app.js`, `styles.css`
 - Sci-fi catalog data: `data/parts/*.json` (45 files), `data/catalog.json`, `data/catalog.js`
 - Sci-fi catalog exports: `CATALOG.md`
@@ -41,7 +43,7 @@ Two projects were built in this conversation:
 - **Handoff doc**: https://salvage-union-mechs-41c7cb-preview.freebuff.site/HANDOFF.md
 - **Download ZIP**: https://salvage-union-mechs-41c7cb-preview.freebuff.site/files/salvage-union-mechs-handoff.zip
 
-Note: The published site above reflects the state at the time of the earlier deploy (51 chassis). The updated version with 53 chassis (Strider + Raptor) and the gunpod component is in the workspace at `salvage-union-mechs/site/`.
+Note: The published preview site and its handoff ZIP still serve the earlier 51-chassis state. The 53-chassis version (Strider + Raptor and the gunpod component) is committed in this repo under `salvage-union-mechs/site/`, with the updated handoff note at `salvage-union-mechs/HANDOFF.md`.
 
 ### Sci-Fi Frontier Catalog
 - **Public site (preview environment, published)**: https://sci-fi-frontier-catalog-5hh7d3-preview.freebuff.site

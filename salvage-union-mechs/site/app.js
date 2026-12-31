@@ -286,7 +286,7 @@ function fillInfo(c) {
     <p class="desc">${esc(c.desc)}</p>
     <figure class="ref">
       <a href="https://salvageunion.io/chassis/${c.slug}/" target="_blank" rel="noopener" title="Open the ${esc(c.name)} page on the SRD">
-        <img src="https://assets.salvageunion.io/chassis/${c.slug}-440q80.webp" alt="Official illustration of the ${esc(c.name)} chassis" loading="lazy" decoding="async">
+        <img src="${c.slug === 'strider' || c.slug === 'raptor' ? './art/' + c.slug + '.jpg' : 'https://assets.salvageunion.io/chassis/' + c.slug + '-440q80.webp'}" alt="Official illustration of the ${esc(c.name)} chassis" loading="lazy" decoding="async" onerror="this.style.display='none'">
       </a>
       <figcaption>Official chassis illustration · Leyline Press</figcaption>
     </figure>

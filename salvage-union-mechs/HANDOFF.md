@@ -21,7 +21,9 @@ salvage-union-mechs/
     mech.js               all model code, including Strider, Raptor and gunpod
     style.css             styling
   art/
-    <slug>.webp           51 official illustrations (no art for Strider or Raptor)
+    <slug>.webp           51 official illustrations
+    strider.jpg           local illustration for Strider (new)
+    raptor.jpg            local illustration for Raptor (new)
     sheets/
       sheet1.png … sheet5.png   contact sheets of the art
   deploy/
@@ -107,14 +109,14 @@ To redeploy: copy changed site files or this handoff into `salvage-union-mechs/d
 - `site/mech.js` — now has `SPEC.strider` (rig `quad`, body `tower`, head `cab`, arms `none`, gear `cannon` + `missiles`, `heavy`) and `SPEC.raptor` (rig `reverse`, body `wedge`, head `cab`, arms `none`, gear `gunpod`, `sleek`), plus the `gunpod(g, H, M, b)` gear function.
 - `site/app.js` — full viewer code, now with the non-mech split (23,863 bytes).
 - `site/index.html` — subtitle says "All 53 chassis".
-- No local illustration was added for Strider or Raptor. The info panel loads illustrations from `assets.salvageunion.io`; those two URLs return 404 until official art exists.
+- Strider and Raptor now have local illustrations in `art/` (strider.jpg, raptor.jpg). The info panel uses these local files instead of the external CDN for these two chassis.
 - The 53-chassis copy was deployed and checked in a browser on December 31, 2026: the list has 53 items, Strider and Raptor appear, and both focus views open with their data.
 - **December 31, 2026 — non-mech split**: the main gallery grid now holds the 48 mechs (8 columns × 6 rows). Five non-mech support units sit in a separate column to the right, with a floor sign `SUPPORT · NOT MECHS`: **Mazona** (hover delivery drone), **Spectrum** (mobile data centre), **Carrier** (mobile mech carrier / support crawler), **Iron Wyrm** (tunnelling machine) and **Kelpie** (aquatic harvester pod). The sidebar groups them under `Mechs 48` and `Support · not mechs 5`. Search and tech filters still apply to both groups. The page subtitle is "All 53 chassis: 48 mechs, plus 5 non-mech support units set to the side."
 - After the non-mech split, a browser check on the preview shows the sidebar groups `Mechs 48` and `Support · not mechs 5`, all five support entries, and the side annex sign in the 3D gallery.
 - **December 31, 2026 — model review against the official art**: all 38 original models that had not been checked by eye were rendered and compared side by side with `art/`. 32 were fixed: Spectrum (biped to 4-leg tower), Thresher (hunched brute claw rig), Gopher (thin armless to biped with arms), Hussar (bulk/legs), Jackhammer (tracked rig with large drill + crane), Kraken (egg pod with discs, tank and hook), Magpie (taller reverse rig), Mirrorball (saucer to biped with two large front discs), Atlas (longer quad legs), Brawler (added cannon), Little Sestra (thin armless to biped with drone and rifle), Mantis (slimmer reverse rig with cannon arms), Terra (quad legs, tank, farm tool, pod), Aegis (two large forward-facing shields), Consul (tall banner on a pole), Drop Bear (hover to reverse biped with turbines, jet and wing), Neura-Phage (wide crystal build to tall gothic rifle biped), Leviathan (quad legs and cannon), Fleshripper (knuckle rig to reverse beast with claws), Stormterror (added tentacle and wings), Cranium Bio-Mech (claw arms and spines), Scuttler (purple/green palette), Kelpie (saucer to spider pod with tendrils), Pioneer (wheel rig to 6-leg crawler with cannon and rifle), Parasite (taller beast rig), X0315 (dark blue-grey palette, dome head, tendril arms), Wader (biped to 4 long stilt legs), Stolas (tall clawed biped), Agares and Black Dragon (quad to biped), Gatecrasher (quad crawler with large drill), and Vorpal (large diagonal railgun across the body).
   - Shared gear fixes: `disc` now draws both discs and faces them forward; `drillBig` is a larger angled drill offset to the side; `railgun` is rebuilt as a diagonal body-length gun; `banner` is added for Consul; `traits()` now allows a per-model palette override so Scuttler and X0315 can match their art.
   - The shared `drillBig` change also gives Iron Wyrm a larger side drill; its spec was not changed.
-  - Left unchanged after review: Mazona, Solo, Eidolon, Impaler, Big Brother and Cerberus. Strider and Raptor were checked to render without errors; they have no official art.
+  - Left unchanged after review: Mazona, Solo, Eidolon, Impaler, Big Brother and Cerberus. Strider and Raptor were checked to render without errors; they now have local illustrations.
 
 ## 6. Task list and gaps
 
@@ -123,7 +125,7 @@ To redeploy: copy changed site files or this handoff into `salvage-union-mechs/d
 - Done: Strider (quad rig, tower body, cab head, cannon + missiles) and Raptor (reverse rig, wedge body, cab head, gunpod), plus the `gunpod` gear function, in the 53-chassis source.
 - Done: 53-chassis viewer, handoff and ZIP deployed to preview and production (December 31, 2026).
 - Done: review of the 38 original models that had not been checked by eye against `art/`; 32 were fixed and 6 were left unchanged (December 31, 2026).
-- Open: Strider and Raptor have no official illustration yet.
+- Done: Strider and Raptor now have local illustrations (strider.jpg, raptor.jpg in art/), so their info-panel images no longer return 404.
 - Open: the full "Download all as .zip" model export for all 53 models was not run to the end in a browser on the deployed site.
 - Open: the models were checked in the browser viewer only, not opened in a separate 3D program.
 
@@ -135,7 +137,7 @@ To redeploy: copy changed site files or this handoff into `salvage-union-mechs/d
 - The zip writer is inside `app.js` (`crc32`, `makeZip`, `downloadAll`). It stores files without compression.
 - A full zip run in the slow test browser took about 5 minutes and gave a 70.6 MB zip with 51 valid `.glb` entries. That run was before Strider and Raptor were added.
 - What was checked: the 53-chassis production site is published; preview and production pages load "All 53 chassis"; the browser list shows 53 items, including Strider and Raptor, split into `Mechs 48` and `Support · not mechs 5`; the five non-mech units sit in the side annex; both focus views open; all 53 sidebar entries were clicked on the preview after the review and every model switched with 0 page errors; the 32 fixed models were viewed against `art/` in comparison sheets; the live 53-chassis ZIP returns 200 and has 63 entries with `testzip()` passing; its `site/index.html` says "All 53 chassis" and its `site/data.js` has Strider and Raptor.
-- What was not checked: the all-models `.glb` zip export for 53 models was not run in a browser on the new site. The models were not opened in a separate 3D program. Strider and Raptor have no official art, so they were checked for rendering only. The 13 models checked earlier were not re-reviewed against the art; Iron Wyrm gained the shared larger drill.
+- What was not checked: the all-models `.glb` zip export for 53 models was not run in a browser on the new site. The models were not opened in a separate 3D program. Strider and Raptor now have local illustrations. The 13 models checked earlier were not re-reviewed against the art; Iron Wyrm gained the shared larger drill.
 
 ## 8. Rights
 

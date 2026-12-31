@@ -52,14 +52,14 @@ Links checked with curl on 2026-12-31: all HTTP 200 except the Synty Store page 
 - **Repo**: https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff — account `teretzdev` (`github_unbled-torpid`), branch `main`.
 - **In the repo**: `README.md` (links-only catalog overview), `CONVERSATION.md`, `HANDOFF.md` (this file), `.gitignore`, `scripts/build_catalog.mjs`, `salvage-union-mechs/HANDOFF.md`, and `salvage-union-mechs/site/` (53-chassis viewer: `index.html`, `app.js`, `data.js`, `mech.js`, `style.css`). Commit `7c6dd66` (Dec 30) added the 53-chassis files.
 - **Not in the repo**: Salvage Union art (51 illustrations in `salvage-union-mechs/art/*.webp` and 5 contact sheets in `art/sheets/`), the Salvage Union ZIP, the sci-fi viewer/data/exports and ZIP, and the plate JPGs. Use the links above or the workspace.
-- Note: `salvage-union-mechs/HANDOFF.md` in the repo wrongly calls the live ZIP the 53-chassis copy; the live ZIP is the 51-chassis copy.
+- Note: `salvage-union-mechs/HANDOFF.md` now matches the verified 51-chassis live site/ZIP and the current `salvage-union-mechs/` layout. It also covers the separate 53-chassis source.
 
 ## Workspace Files
 
 Workspace root: `/workspace/chats/5b82d81f78d2af66d231e644/` (branch `freebuff/5b82d81f78d2af66d231e644`).
 
 - **Sci-Fi (root)**: `index.html`, `styles.css`, `app.js`, `README.md`, `CATALOG.md`, `CONVERSATION.md`, `data/` (45 parts + exports), `scripts/build_catalog.mjs`, `assets/images/P01.jpg` … `P33.jpg`, `deploy/`, `dist/sci-fi-frontier-catalog.zip`, `files/sci-fi-frontier-catalog.zip`.
-- **Salvage Union (`salvage-union-mechs/`)**: `site/index.html`, `site/app.js`, `site/data.js`, `site/mech.js`, `site/style.css` (53 chassis), `HANDOFF.md` (older 51-chassis note), `build_data.py`, `art/*.webp` (51), `art/sheets/sheet1-5.png`.
+- **Salvage Union (`salvage-union-mechs/`)**: `site/index.html`, `site/app.js`, `site/data.js`, `site/mech.js`, `site/style.css` (53 chassis), `HANDOFF.md` (updated Dec 31: live 51-chassis site/ZIP and 53-chassis source), `build_data.py`, `art/*.webp` (51), `art/sheets/sheet1-5.png`.
 
 ## Conversation History
 
@@ -73,6 +73,7 @@ Workspace root: `/workspace/chats/5b82d81f78d2af66d231e644/` (branch `freebuff/5
 8. Published the catalog as a public preview site so the ZIP is visible; added ZIP links.
 9. Rebuilt the public ZIP without the missing-ZIP link inside and redeployed the preview (Dec 31 00:09 UTC).
 10. Published the production site (Dec 31 00:12 UTC) and updated this handoff; checked all resource links.
+11. Corrected `salvage-union-mechs/HANDOFF.md` on GitHub to match the verified 51-chassis ZIP and the current layout (Dec 31).
 
 ---
 

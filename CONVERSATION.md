@@ -13,7 +13,7 @@ Source gallery: https://syntystore.com/products/polygon-sci-fi-frontier
 - Static viewer: `index.html`, `styles.css`, `app.js`.
 - Full text catalog: `CATALOG.md`.
 - Data: `data/catalog.json`, `data/catalog.js`, `data/parts/*.json` (45 source files).
-- Reference plates: `assets/images/P01.jpg` … `P33.jpg`.
+- Reference plate links: the 33 original CDN links (local JPG copies moved to the separate MECHA-PLANNING project; removed from the public package on 30 Dec 2026).
 - Build script: `scripts/build_catalog.mjs`.
 - Package: `dist/sci-fi-frontier-catalog.zip`.
 
@@ -33,7 +33,7 @@ Source gallery: https://syntystore.com/products/polygon-sci-fi-frontier
 ## Notes
 
 - Prompts only approximate the Synty look. Original art belongs to Synty Studios. This catalog is unofficial.
-- The viewer works offline from `file://` (for example on a `D:` drive). It uses `data/catalog.js`.
+- The viewer works from `file://` (for example on a `D:` drive). It uses `data/catalog.js`. Prompts work offline; plate images load from Synty CDN links.
 - To rebuild after editing `data/parts/`: `node scripts/build_catalog.mjs`.
 - Preview (owner view): https://sbi6upvfe2-3000.agent37.app
 

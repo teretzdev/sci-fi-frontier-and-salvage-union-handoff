@@ -1,10 +1,7 @@
 node_modules/
-dist/
 assets/
 research/
-data/catalog.json
-data/catalog.js
-CATALOG.md
-salvage-union-mechs/art/
+dist/
+salvage-union-mechs/deploy/public/
 *.log
 *.pid

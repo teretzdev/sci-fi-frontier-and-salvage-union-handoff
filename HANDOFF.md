@@ -12,13 +12,15 @@ Date: December 29, 2026 (updated December 31, 2026)
 | **GitHub handoff repo** | https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff | Public; docs, build script, Salvage Union 53-chassis site files |
 | Repo ZIP download | https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/archive/refs/heads/main.zip | Whole repo (no art, no catalog data) |
 | This handoff on GitHub | https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/blob/main/HANDOFF.md | Same text as this file |
-| Salvage Union 3D viewer (live, 51 chassis) | https://salvage-union-mechs-41c7cb-preview.freebuff.site/ | Public viewer; 51-chassis state |
-| Salvage Union handoff note (live) | https://salvage-union-mechs-41c7cb-preview.freebuff.site/HANDOFF.md | Older 51-chassis note |
-| Salvage Union ZIP (live, 51 chassis) | https://salvage-union-mechs-41c7cb-preview.freebuff.site/files/salvage-union-mechs-handoff.zip | 12,538,332 bytes; 63 entries; 51-chassis viewer, code, art, docs |
-| Salvage Union 53-chassis source (not deployed) | https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/tree/main/salvage-union-mechs/site | Strider, Raptor and gunpod are in these files and in the workspace |
+| **Salvage Union 3D viewer — production (53 chassis)** | https://salvage-union-chassis-3d-p56rpu.freebuff.site/ | Published 2026-12-31 01:33 UTC; 53-chassis state |
+| Salvage Union 3D viewer — preview (53 chassis) | https://salvage-union-chassis-3d-p56rpu-preview.freebuff.site/ | Same files as production |
+| Salvage Union handoff note (live) | https://salvage-union-chassis-3d-p56rpu.freebuff.site/HANDOFF.md | Updated 53-chassis note |
+| **Salvage Union ZIP (live, 53 chassis)** | https://salvage-union-chassis-3d-p56rpu.freebuff.site/files/salvage-union-mechs-handoff.zip | 12,540,241 bytes; 63 entries; sha256 `3988dd85a0377854b37a6c110f8cde84131afcb111d82ece86fcd40946824b6f`; 53-chassis viewer, code, art, docs |
+| Salvage Union 53-chassis source (repo) | https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff/tree/main/salvage-union-mechs/site | Matches production; Strider, Raptor and gunpod are in these files |
+| Old Salvage Union preview (still 51 chassis) | https://salvage-union-mechs-41c7cb-preview.freebuff.site/ | Not on this account; not changed |
 | Source gallery | https://syntystore.com/products/polygon-sci-fi-frontier | Catalog source; curl check got HTTP 429 (rate limit) |
 
-Links checked with curl on 2026-12-31: all HTTP 200 except the Synty Store page (HTTP 429, rate limit). The older `salvage-union-g5m0ei.freebuff.site` and `salvage-union-g5m0ei-preview.freebuff.site` URLs now serve a different app ("Salvage Union — Play Table"), not the 3D viewer.
+Links checked with curl on 2026-12-31: all HTTP 200 except the Synty Store page (HTTP 429, rate limit). The new Salvage Union production site is published; the old preview still serves the 51-chassis copy. The older `salvage-union-g5m0ei.freebuff.site` and `salvage-union-g5m0ei-preview.freebuff.site` URLs serve a different app ("Salvage Union — Play Table"), not the 3D viewer.
 
 ## Summary
 
@@ -38,28 +40,31 @@ Links checked with curl on 2026-12-31: all HTTP 200 except the Synty Store page 
 
 ## Salvage Union Chassis 3D Viewer
 
-- **Live public viewer (51 chassis)**: https://salvage-union-mechs-41c7cb-preview.freebuff.site/ — also serves the older `/HANDOFF.md` and the 51-chassis ZIP (12,538,332 bytes, 63 entries, `testzip()` OK; its `site/index.html` says "All 51 chassis"; `data.js` has no Strider/Raptor).
-- **53-chassis version (not deployed)**: in the GitHub repo `salvage-union-mechs/site/` (`index.html` says "All 53 chassis"; `data.js` has 53 records) and in the local workspace `salvage-union-mechs/site/`. Files: `index.html`, `app.js`, `data.js`, `mech.js`, `style.css`.
+- **Live production (53 chassis)**: https://salvage-union-chassis-3d-p56rpu.freebuff.site/ — published Dec 31 01:33 UTC; site id `91199947-8e73-4b3f-884a-327c5d36a298` in `salvage-union-mechs/deploy/site-id.txt`. Also serves the updated `/HANDOFF.md`, `build_data.py`, `art/`, and the 53-chassis ZIP (12,540,241 bytes, 63 entries, sha256 `3988dd85a0377854b37a6c110f8cde84131afcb111d82ece86fcd40946824b6f`, `testzip()` OK; its `site/index.html` says "All 53 chassis"; `site/data.js` has Strider/Raptor).
+- **Preview (53 chassis)**: https://salvage-union-chassis-3d-p56rpu-preview.freebuff.site/ — same files as production.
+- **53-chassis source**: in the GitHub repo `salvage-union-mechs/site/` (`index.html` says "All 53 chassis"; `data.js` has 53 records) and in the local workspace `salvage-union-mechs/site/`. Files: `index.html`, `app.js`, `data.js`, `mech.js`, `style.css`.
 - **New models (Dec 30)**: **Strider** — quad rig, tower body, cab head, no arms, gear cannon + missiles, heavy, height 3.17; **Raptor** — reverse rig, wedge body, cab head, no arms, gear gunpod, sleek, height 3.07. Both source "Constructor Humanoid Series". **gunpod** — new reusable gear function hung under the body.
 - **Component library**: gear (rifle, sword, cannon, missiles, hammer, saw, drill, gunpod); rigs (biped, reverse, quad, spider, tank, hover, walker); bodies (box, dome, wedge, tower, slab, pod); heads (cab, bubble, visor, turret, sensor, none); arms (none, fists, claws, blades, guns, manipulators).
+- **Deploy**: bundle is `salvage-union-mechs/deploy/` (`manifest.json`, `worker.js`, `site-id.txt`, `public/`). To redeploy, copy changed site/handoff files into `public/`, rebuild `public/files/salvage-union-mechs-handoff.zip`, deploy `manifest.json`, and publish.
 - **Run**: open the live viewer (needs internet for three.js from unpkg), or serve `salvage-union-mechs/site/` with `python3 -m http.server 8000` for the 53-chassis copy. The viewer exports single `.glb` files and "Download all as .zip" (uncompressed).
-- **Checks**: all 53 models build with 0 errors (three.js 0.160.0; repo note adds a 0.186.0 check); `node --input-type=module --check` passes on `mech.js`, `app.js`, `data.js`; one Colossus `.glb` export read back valid.
-- **Open gaps**: Strider and Raptor have no official art yet (info panel image is broken until art is added). Only 13 of the original 51 models were checked by eye; the other 38 and the new models were checked to build/export only. The all-models zip run (51 `.glb` entries) and Colossus export test predate Strider/Raptor. The 53-chassis page and all-models zip were not run in a browser in the Dec 30 pass. The public 51-chassis site and ZIP were not changed.
+- **Checks (Dec 31)**: production `published: true`; preview and production `/` 200 (2,065 bytes, "All 53 chassis"); the browser list shows 53 items, including Strider and Raptor, and both focus views open; `/data.js` 200 (52,985 bytes; Strider/Raptor present); `/mech.js` 200 (113,751 bytes; gunpod present); ZIP 200, 12,540,241 bytes, 63 entries, sha256 matches, `testzip()` OK, 53-chassis page/data inside; `/art/mule.webp` 200. All 53 models build with 0 errors (three.js 0.160.0; repo note adds a 0.186.0 check); `node --input-type=module --check` passes on `mech.js`, `app.js`, `data.js`; one Colossus `.glb` export read back valid.
+- **Old 51-chassis preview**: https://salvage-union-mechs-41c7cb-preview.freebuff.site/ still serves the old 51-chassis viewer, older `/HANDOFF.md`, and old 51-chassis ZIP (12,538,332 bytes, 63 entries). It is not on this Freebuff account, so it was not changed. The older `salvage-union-g5m0ei.freebuff.site` and `salvage-union-g5m0ei-preview.freebuff.site` URLs serve a different app ("Salvage Union — Play Table").
+- **Open gaps**: Strider and Raptor have no official art yet (the remote info panel image returns 404 until art is added). Only 13 of the original 51 models were checked by eye; the other 38 and the new models were checked to build/export only. The all-models zip run (51 `.glb` entries) and Colossus export test predate Strider/Raptor. The 53-model all-models `.glb` zip export was not run to the end in a browser on the new site.
 - **Rights**: the official illustrations belong to Leyline Press; credits are in the page footer. Ask Leyline Press before publishing the site with the art.
 
 ## GitHub Repository (public)
 
 - **Repo**: https://github.com/teretzdev/sci-fi-frontier-and-salvage-union-handoff — account `teretzdev` (`github_unbled-torpid`), branch `main`.
 - **In the repo**: `README.md` (links-only catalog overview), `CONVERSATION.md`, `HANDOFF.md` (this file), `.gitignore`, `scripts/build_catalog.mjs`, `salvage-union-mechs/HANDOFF.md`, and `salvage-union-mechs/site/` (53-chassis viewer: `index.html`, `app.js`, `data.js`, `mech.js`, `style.css`). Commit `7c6dd66` (Dec 30) added the 53-chassis files.
-- **Not in the repo**: Salvage Union art (51 illustrations in `salvage-union-mechs/art/*.webp` and 5 contact sheets in `art/sheets/`), the Salvage Union ZIP, the sci-fi viewer/data/exports and ZIP, and the plate JPGs. Use the links above or the workspace.
-- Note: `salvage-union-mechs/HANDOFF.md` now matches the verified 51-chassis live site/ZIP and the current `salvage-union-mechs/` layout. It also covers the separate 53-chassis source.
+- **Not in the repo**: Salvage Union art (51 illustrations in `salvage-union-mechs/art/*.webp` and 5 contact sheets in `art/sheets/`), the Salvage Union ZIP, the `salvage-union-mechs/deploy/` bundle, the sci-fi viewer/data/exports and ZIP, and the plate JPGs. Use the links above or the workspace.
+- Note: `salvage-union-mechs/HANDOFF.md` now matches the published 53-chassis production site and ZIP, and the current `salvage-union-mechs/` layout.
 
 ## Workspace Files
 
 Workspace root: `/workspace/chats/5b82d81f78d2af66d231e644/` (branch `freebuff/5b82d81f78d2af66d231e644`).
 
 - **Sci-Fi (root)**: `index.html`, `styles.css`, `app.js`, `README.md`, `CATALOG.md`, `CONVERSATION.md`, `data/` (45 parts + exports), `scripts/build_catalog.mjs`, `assets/images/P01.jpg` … `P33.jpg`, `deploy/`, `dist/sci-fi-frontier-catalog.zip`, `files/sci-fi-frontier-catalog.zip`.
-- **Salvage Union (`salvage-union-mechs/`)**: `site/index.html`, `site/app.js`, `site/data.js`, `site/mech.js`, `site/style.css` (53 chassis), `HANDOFF.md` (updated Dec 31: live 51-chassis site/ZIP and 53-chassis source), `build_data.py`, `art/*.webp` (51), `art/sheets/sheet1-5.png`.
+- **Salvage Union (`salvage-union-mechs/`)**: `site/index.html`, `site/app.js`, `site/data.js`, `site/mech.js`, `site/style.css` (53 chassis), `HANDOFF.md` (updated Dec 31: live 53-chassis site/ZIP), `build_data.py`, `art/*.webp` (51), `art/sheets/sheet1-5.png`, `deploy/` (manifest, worker, site id, public bundle and ZIP).
 
 ## Conversation History
 
@@ -74,6 +79,7 @@ Workspace root: `/workspace/chats/5b82d81f78d2af66d231e644/` (branch `freebuff/5
 9. Rebuilt the public ZIP without the missing-ZIP link inside and redeployed the preview (Dec 31 00:09 UTC).
 10. Published the production site (Dec 31 00:12 UTC) and updated this handoff; checked all resource links.
 11. Corrected `salvage-union-mechs/HANDOFF.md` on GitHub to match the verified 51-chassis ZIP and the current layout (Dec 31).
+12. Published the 53-chassis Salvage Union viewer and ZIP on a new production site (Dec 31 01:33 UTC); updated both handoffs.
 
 ---
 

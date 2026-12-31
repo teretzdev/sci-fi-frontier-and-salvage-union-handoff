@@ -202,6 +202,35 @@ html, body {
   cursor: default;
   padding: 14px 10px;
 }
+#list li.group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 10px 5px;
+  border: 0;
+  border-radius: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #778b97;
+  cursor: default;
+  pointer-events: none;
+}
+#list li.group:hover { background: none; }
+#list li.group span {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #5f7480;
+}
+#list li.group.support {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: #8fb8cc;
+}
 
 #rail footer {
   padding: 12px 18px 16px;

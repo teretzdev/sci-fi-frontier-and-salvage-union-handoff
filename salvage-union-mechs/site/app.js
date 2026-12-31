@@ -4,6 +4,12 @@ import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { CHASSIS } from './data.js';
 import { buildMech } from './mech.js';
 
+/* Vehicles, drones and static support units that are not mechs. */
+const SUPPORT = new Set(['carrier', 'iron-wyrm', 'kelpie', 'mazona', 'spectrum']);
+const isSupport = c => SUPPORT.has(c.slug);
+const MECHS = CHASSIS.filter(c => !isSupport(c));
+const SUPPORT_CRAFT = CHASSIS.filter(isSupport);
+
 /* ----------------------------- setup ----------------------------- */
 
 const canvas = document.getElementById('scene');
@@ -94,6 +100,25 @@ scene.add(galleryGroup, focusGroup);
 const COLS = 8;
 const SX = 3.0;
 const SZ = 3.4;
+const SIDE_X = ((COLS - 1) / 2) * SX + SX * 1.9;
+
+function gallerySpot(c) {
+  const m = MECHS.indexOf(c);
+  if (m !== -1) {
+    const col = m % COLS;
+    const row = Math.floor(m / COLS);
+    const inRow = Math.min(COLS, MECHS.length - row * COLS);
+    return {
+      x: (col - (inRow - 1) / 2) * SX,
+      z: (row - (Math.ceil(MECHS.length / COLS) - 1) / 2) * SZ,
+    };
+  }
+  const s = SUPPORT_CRAFT.indexOf(c);
+  return {
+    x: SIDE_X,
+    z: (s - (SUPPORT_CRAFT.length - 1) / 2) * SZ,
+  };
+}
 
 const pedGeo = new THREE.CylinderGeometry(1.06, 1.14, 0.16, 24);
 const pedMat = new THREE.MeshStandardMaterial({ color: 0x1d262b, roughness: 0.7, metalness: 0.4 });
@@ -104,12 +129,35 @@ const proxyGeo = new THREE.BoxGeometry(2.5, 5.4, 2.5);
 const entries = [];
 const proxies = [];
 
-CHASSIS.forEach((c, i) => {
-  const col = i % COLS;
-  const row = Math.floor(i / COLS);
-  const inRow = Math.min(COLS, CHASSIS.length - row * COLS);
-  const x = (col - (inRow - 1) / 2) * SX;
-  const z = (row - (Math.ceil(CHASSIS.length / COLS) - 1) / 2) * SZ;
+function addAnnexLabel() {
+  const cv = document.createElement('canvas');
+  cv.width = 1024;
+  cv.height = 160;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = 'rgba(17, 22, 26, 0.92)';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = 'rgba(127, 220, 255, 0.55)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, cv.width - 8, cv.height - 8);
+  ctx.fillStyle = '#cfe9f5';
+  ctx.font = '600 58px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SUPPORT · NOT MECHS', cv.width / 2, cv.height / 2 + 4);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.4, 1.32),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(SIDE_X, 0.03, 9.4);
+  galleryGroup.add(mesh);
+}
+addAnnexLabel();
+
+CHASSIS.forEach((c) => {
+  const { x, z } = gallerySpot(c);
 
   const holder = new THREE.Group();
   holder.position.set(x, 0.16, z);
@@ -159,12 +207,16 @@ const state = {
   lastInteract: 0,
 };
 
-const visible = () => CHASSIS.filter(c => {
+const matches = c => {
   const techOk = state.tech === 'all' || c.tech === state.tech;
   const q = state.query.trim().toLowerCase();
   const qOk = !q || (c.name + ' ' + c.source + ' ' + c.full + ' ' + c.ability).toLowerCase().includes(q);
   return techOk && qOk;
-});
+};
+const visible = () => [
+  ...MECHS.filter(matches),
+  ...SUPPORT_CRAFT.filter(matches),
+];
 
 /* ------------------------------ rail ---------------------------- */
 
@@ -184,12 +236,24 @@ function buildFilters() {
 
 function renderList() {
   const items = visible();
-  listEl.innerHTML = items.map(c => `
+  if (!items.length) {
+    listEl.innerHTML = `<li class="empty">No chassis match that.</li>`;
+    return;
+  }
+  const row = c => `
     <li data-slug="${c.slug}" class="${state.current && state.current.slug === c.slug ? 'on' : ''}">
       <span class="tl">${c.tech}</span>
       <span class="nm">${c.name}</span>
       <span class="sp">${c.sp}</span>
-    </li>`).join('') || `<li class="empty">No chassis match that.</li>`;
+    </li>`;
+  const group = (label, list, cls = '') => list.length
+    ? `<li class="group ${cls}" aria-hidden="true">${label} <span>${list.length}</span></li>` + list.map(row).join('')
+    : '';
+  const mechs = items.filter(c => !isSupport(c));
+  const support = items.filter(isSupport);
+  listEl.innerHTML =
+    group('Mechs', mechs) +
+    group('Support · not mechs', support, 'support');
   listEl.querySelectorAll('li[data-slug]').forEach(li => {
     li.onclick = () => focus(li.dataset.slug);
   });
@@ -314,11 +378,17 @@ function frame(center, radius, dir) {
 }
 
 function frameGallery() {
-  const rows = Math.ceil(CHASSIS.length / COLS);
-  const w = (COLS - 1) * SX + 3.4;
-  const d = (rows - 1) * SZ + 3.4;
-  const radius = Math.hypot(w, d) * 0.47;
-  frame(new THREE.Vector3(0, 1.2, 0), radius, new THREE.Vector3(0, 0.88, 0.5));
+  const pad = 1.8;
+  const xs = entries.map(e => e.x);
+  const zs = entries.map(e => e.z);
+  const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
+  const minZ = Math.min(...zs) - pad, maxZ = Math.max(...zs) + pad;
+  const cx = (minX + maxX) / 2;
+  const cz = (minZ + maxZ) / 2;
+  const w = maxX - minX + 0.8;
+  const d = maxZ - minZ + 0.8;
+  const radius = Math.hypot(w, d) * 0.5;
+  frame(new THREE.Vector3(cx, 1.2, cz), radius, new THREE.Vector3(0, 0.88, 0.5));
 }
 
 function frameModel(model) {

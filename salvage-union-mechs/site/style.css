@@ -386,4 +386,127 @@ html, body {
   border-radius: 8px;
   overflow: hidden;
 }
-#
+#info .stats > div {
+  background: #10161b;
+  padding: 8px 4px;
+  text-align: center;
+}
+#info .stats span {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #7c8c96;
+  margin-bottom: 3px;
+}
+#info .stats strong {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ability {
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-left: 2px solid var(--accent);
+  background: rgba(240, 161, 58, 0.06);
+  border-radius: 0 6px 6px 0;
+}
+.ability span {
+  display: block;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93837a;
+  margin-bottom: 3px;
+}
+.ability strong { font-size: 12.5px; font-weight: 600; }
+
+.patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 11px;
+}
+.patterns span {
+  font-size: 10px;
+  color: #9fadb6;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 2px 8px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.actions .primary {
+  flex: 1;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #12171b;
+  background: var(--accent);
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.actions .primary:hover { filter: brightness(1.1); }
+.navbtns { display: flex; gap: 6px; }
+.navbtns button {
+  width: 38px;
+  height: 38px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.navbtns button:hover { border-color: var(--accent-dim); color: var(--accent); }
+
+#railToggle {
+  display: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  color: var(--ink);
+  background: rgba(10, 14, 18, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 900px) {
+  #rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  }
+  #rail.open { transform: none; }
+  #railToggle { display: block; }
+  #info {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: 56vh;
+  }
+  #hint { display: none; }
+}
